@@ -11,7 +11,7 @@ Pisano Feedback iOS SDK helps you collect surveys and user feedback in your iOS 
 - **UIKit (Swift) — recommended baseline**: `pisano-ios-sdk-sample-app-uikit/pisano-ios-sdk-sample-app.xcodeproj`
 - **SwiftUI sample**: `pisano-ios-sdk-sample-app/pisano-ios-sdk-sample-app.xcodeproj`
 
-SDK module/product name used by these samples: **`PisanoFeedback`** (version **2.0.0**)
+SDK module/product name used by these samples: **`PisanoFeedback`** (version **2.0.1**)
 
 ## What the form screen shows
 
@@ -31,6 +31,14 @@ Both sample projects have the same options on the form screen (UIKit: segmented 
 | **Clear**: `Pisano.clear()`, then `boot` again (the SDK forgets the boot settings; without a new `boot` the next show ends with `.none`) | `Pisano.clear()` + `Pisano.boot` |
 
 The calls go through `FeedbackManager.showFlow(…)` → `Pisano.show(…)`. Both apps build in the Swift 6 language mode.
+
+## Pisano Feedback iOS SDK — v2.0.1 Release Notes
+
+- **Links that leave the survey** (privacy policy, support chat) open in an in-app browser with a Close button, so the user can get back to the app. Before, the page opened inside the survey with no way back.
+- While such a page is open the survey does not close itself; it closes when the user closes the page.
+- No API changes. Both Xcode projects resolve **`PisanoFeedback` 2.0.1** via Swift Package Manager.
+- **CocoaPods:** the CocoaPods Trunk became read-only on December 2, 2026, so it stays on 2.0.0. Use `pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'`, or Swift Package Manager.
+- Full notes: [pisano-ios 2.0.1](https://github.com/Pisano/pisano-ios/releases/tag/2.0.1).
 
 ## Pisano Feedback iOS SDK — v2.0.0 Release Notes
 
