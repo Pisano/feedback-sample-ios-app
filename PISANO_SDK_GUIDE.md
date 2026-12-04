@@ -569,13 +569,15 @@ dependencies:
 
 Then `flutter pub get`. Credentials should be passed with `--dart-define-from-file=pisano_defines.json` (git-ignored); see the sample app.
 
-iOS with CocoaPods: the plugin depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 add this line to the `Runner` target in `ios/Podfile`:
+iOS with Swift Package Manager (the default since Flutter 3.44): the plugin resolves the latest Pisano 2.0.x by itself.
+
+iOS with CocoaPods (Swift Package Manager turned off): the plugin depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 add this line to the `Runner` target in `ios/Podfile`:
 
 ```ruby
 pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
 ```
 
-With Swift Package Manager the plugin resolves the latest Pisano 2.0.x by itself.
+Do not add it while Swift Package Manager is on: the framework would be embedded twice and the build fails.
 
 ### Usage
 
