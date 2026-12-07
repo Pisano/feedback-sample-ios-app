@@ -103,7 +103,7 @@ If a survey is configured to show only once per user, subsequent calls return `d
 
 ## iOS (Native — Swift / Objective-C)
 
-**SDK repository:** [github.com/Pisano/pisano-ios](https://github.com/Pisano/pisano-ios) — recommended **`PisanoFeedback` 2.0.0**
+**SDK repository:** [github.com/Pisano/pisano-ios](https://github.com/Pisano/pisano-ios) — recommended **`PisanoFeedback` 2.0.1**
 **Sample app:** [github.com/Pisano/feedback-sample-ios-app](https://github.com/Pisano/feedback-sample-ios-app) — open **`pisano-ios-sdk-sample-app-uikit`** for the **recommended UIKit** reference; a SwiftUI sample is included too.
 
 ### Requirements
@@ -123,19 +123,19 @@ If a survey is configured to show only once per user, subsequent calls return `d
 https://github.com/Pisano/pisano-ios.git
 ```
 
-3. Set version rule: **Up to Next Major** → **2.0.0**
+3. Set version rule: **Up to Next Major** → **2.0.1**
 4. Select the **`PisanoFeedback`** product and add it to your app target.
 
 #### CocoaPods
 
-Add to your `Podfile`:
+The CocoaPods Trunk became read-only on December 2, 2026: `pod 'Pisano', '~> 2.0'` resolves to 2.0.0, the last version there. To get 2.0.1 or later, point the pod at a tag of the SDK repository:
 
 ```ruby
 platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'Pisano', '~> 2.0'
+  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
 end
 ```
 
@@ -315,7 +315,7 @@ In your **app-level** `build.gradle`:
 
 ```gradle
 dependencies {
-    implementation 'co.pisano:feedback:2.0.0'
+    implementation 'co.pisano:feedback:2.0.1'
 }
 ```
 
@@ -455,6 +455,12 @@ yarn add feedback-react-native-sdk
 
 iOS: run `pod install` in your `ios/` directory. Android: no extra step.
 
+The package depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 (links that leave the survey open in an in-app browser) add this line to your app's target in `ios/Podfile` before `pod install`:
+
+```ruby
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+```
+
 ### Configuration
 
 Keep credentials out of source control. The sample app reads them from `src/pisano.config.ts` (git-ignored, created from `pisano.config.example.ts`).
@@ -563,6 +569,16 @@ dependencies:
 
 Then `flutter pub get`. Credentials should be passed with `--dart-define-from-file=pisano_defines.json` (git-ignored); see the sample app.
 
+iOS with Swift Package Manager (the default since Flutter 3.44): the plugin resolves the latest Pisano 2.0.x by itself.
+
+iOS with CocoaPods (Swift Package Manager turned off): the plugin depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 add this line to the `Runner` target in `ios/Podfile`:
+
+```ruby
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+```
+
+Do not add it while Swift Package Manager is on: the framework would be embedded twice and the build fails.
+
 ### Usage
 
 ```dart
@@ -661,8 +677,8 @@ await feedbackSdk.clear();
 
 | Platform | SDK | Version | Package manager |
 |----------|-----|---------|-----------------|
-| iOS | `PisanoFeedback` | 2.0.0 | SPM / CocoaPods |
-| Android | `co.pisano:feedback` | 2.0.0 | Gradle (Maven Central) |
+| iOS | `PisanoFeedback` | 2.0.1 | SPM / CocoaPods (git tag) |
+| Android | `co.pisano:feedback` | 2.0.1 | Gradle (Maven Central) |
 | React Native | `feedback-react-native-sdk` | 1.0.0 | npm / yarn |
 | Flutter | `feedback_flutter_sdk` | 1.0.0 | Git dependency (pubspec) |
 
