@@ -315,7 +315,7 @@ In your **app-level** `build.gradle`:
 
 ```gradle
 dependencies {
-    implementation 'co.pisano:feedback:2.0.0'
+    implementation 'co.pisano:feedback:2.0.1'
 }
 ```
 
@@ -678,7 +678,7 @@ await feedbackSdk.clear();
 | Platform | SDK | Version | Package manager |
 |----------|-----|---------|-----------------|
 | iOS | `PisanoFeedback` | 2.0.1 | SPM / CocoaPods (git tag) |
-| Android | `co.pisano:feedback` | 2.0.0 | Gradle (Maven Central) |
+| Android | `co.pisano:feedback` | 2.0.1 | Gradle (Maven Central) |
 | React Native | `feedback-react-native-sdk` | 1.0.0 | npm / yarn |
 | Flutter | `feedback_flutter_sdk` | 1.0.0 | Git dependency (pubspec) |
 
