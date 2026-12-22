@@ -320,9 +320,11 @@ platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'Pisano', '~> 2.0'
+  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
 end
 ```
+
+The CocoaPods Trunk became read-only on December 2, 2026 and stops at 2.0.0, so `pod 'Pisano', '~> 2.0'` installs 2.0.0. The line above takes 2.0.1 from its git tag.
 
 ## ▶️ Run the sample apps
 

@@ -315,7 +315,7 @@ In your **app-level** `build.gradle`:
 
 ```gradle
 dependencies {
-    implementation 'co.pisano:feedback:2.0.1'
+    implementation 'co.pisano:feedback:2.0.2'
 }
 ```
 
@@ -564,7 +564,7 @@ dependencies:
   feedback_flutter_sdk:
     git:
       url: https://github.com/Pisano/feedback-flutter-sdk.git
-      ref: 1.0.0
+      ref: 1.0.1
 ```
 
 Then `flutter pub get`. Credentials should be passed with `--dart-define-from-file=pisano_defines.json` (git-ignored); see the sample app.
@@ -678,9 +678,9 @@ await feedbackSdk.clear();
 | Platform | SDK | Version | Package manager |
 |----------|-----|---------|-----------------|
 | iOS | `PisanoFeedback` | 2.0.1 | SPM / CocoaPods (git tag) |
-| Android | `co.pisano:feedback` | 2.0.1 | Gradle (Maven Central) |
+| Android | `co.pisano:feedback` | 2.0.2 | Gradle (Maven Central) |
 | React Native | `feedback-react-native-sdk` | 1.0.0 | npm / yarn |
-| Flutter | `feedback_flutter_sdk` | 1.0.0 | Git dependency (pubspec) |
+| Flutter | `feedback_flutter_sdk` | 1.0.1 | Git dependency (pubspec) |
 
 ### Security reminders
 
