@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Pisano/pisano-ios.git",
       "state" : {
-        "revision" : "5f3f15e76635db0661eec46cfdcf264a3f5fc2dd",
-        "version" : "2.0.1"
+        "revision" : "ff005877c1c64f00f56fdf1469f34ac71526e0a8",
+        "version" : "2.0.2"
       }
     }
   ],

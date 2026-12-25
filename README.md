@@ -11,7 +11,7 @@ Pisano Feedback iOS SDK helps you collect surveys and user feedback in your iOS 
 - **UIKit (Swift) — recommended baseline**: `pisano-ios-sdk-sample-app-uikit/pisano-ios-sdk-sample-app.xcodeproj`
 - **SwiftUI sample**: `pisano-ios-sdk-sample-app/pisano-ios-sdk-sample-app.xcodeproj`
 
-SDK module/product name used by these samples: **`PisanoFeedback`** (version **2.0.1**)
+SDK module/product name used by these samples: **`PisanoFeedback`** (version **2.0.2**)
 
 ## What the form screen shows
 
@@ -31,6 +31,12 @@ Both sample projects have the same options on the form screen (UIKit: segmented 
 | **Clear**: `Pisano.clear()`, then `boot` again (the SDK forgets the boot settings; without a new `boot` the next show ends with `.none`) | `Pisano.clear()` + `Pisano.boot` |
 
 The calls go through `FeedbackManager.showFlow(…)` → `Pisano.show(…)`. Both apps build in the Swift 6 language mode.
+
+## Pisano Feedback iOS SDK — v2.0.2 Release Notes
+
+- **`healthCheck`** reports `false` when the survey was already shown and display once blocks it, the same as on Android. Before, it reported `true` while `show` ended with `.displayOnce`.
+- No API changes. Both Xcode projects resolve **`PisanoFeedback` 2.0.2** via Swift Package Manager.
+- Full notes: [pisano-ios 2.0.2](https://github.com/Pisano/pisano-ios/releases/tag/2.0.2).
 
 ## Pisano Feedback iOS SDK — v2.0.1 Release Notes
 
@@ -157,7 +163,7 @@ Pisano.healthCheck(
     pisanoCustomer: PisanoCustomer? = nil,         // optional
     payload: [String: Any]? = nil,                 // optional
     code: String? = nil,                           // optional — overrides boot code for this call
-    completion: ((Bool) -> Void)? = nil            // optional — true if reachable
+    completion: ((Bool) -> Void)? = nil            // optional — true if a survey can be shown
 )
 ```
 
@@ -286,7 +292,7 @@ Pisano.healthCheck { ok in
 - ✅ **SwiftUI + UIKit samples**: Same SDK flow — **follow the UIKit app** (`pisano-ios-sdk-sample-app-uikit`) unless you explicitly target SwiftUI
 - ✅ **Objective‑C compatibility**
 - ✅ **View modes**: Full screen (`.default`) and bottom sheet (`.bottomSheet`)
-- ✅ **Health check**: Preflight API reachability
+- ✅ **Health check**: Whether a survey can be shown, without showing it
 - ✅ **Customer data**: Provide `pisanoCustomer` and `payload`
 - ✅ **Multi-language**: Provide `language`
 - ✅ **Custom title**: Provide `NSAttributedString` title
@@ -320,11 +326,11 @@ platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.2'
 end
 ```
 
-The CocoaPods Trunk became read-only on December 2, 2026 and stops at 2.0.0, so `pod 'Pisano', '~> 2.0'` installs 2.0.0. The line above takes 2.0.1 from its git tag.
+The CocoaPods Trunk became read-only on December 2, 2026 and stops at 2.0.0, so `pod 'Pisano', '~> 2.0'` installs 2.0.0. The line above takes 2.0.2 from its git tag.
 
 ## ▶️ Run the sample apps
 
