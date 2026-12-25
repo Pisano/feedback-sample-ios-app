@@ -95,6 +95,18 @@ This allows apps with **multiple surveys** to show different surveys by passing 
 
 The backend can return a `display_rate` value (0–100) for a survey. The SDK decides whether to show or skip based on this value. When skipped, the callback receives a `displayRateLimited` / `DISPLAY_RATE_LIMITED` status.
 
+### Health check
+
+`healthCheck()` tells whether a survey can be shown, without showing it. It reports `false` when the survey was already shown (display once), is passive, its quota is exceeded, the customer already submitted feedback in the given time period, or the check fails. So `false` is not always an error.
+
+It does not check `display_rate`: after a `true`, `show()` can still end with `displayRateLimited`. If your app has more than one survey, pass the `code` of the survey you are about to show.
+
+### Init while the app is in the background (Android)
+
+From Android 2.0.4, `init()` sends its request when the app comes to the foreground, and its result arrives then. Do not make background work, such as a push handler, wait for the result. This also applies to React Native and Flutter on Android.
+
+This needs `androidx.startup.InitializationProvider` and its `ProcessLifecycleInitializer` in the merged manifest. They are there by default; if your app removes them, `init()` sends its request at once, also in the background.
+
 ### Display once (`display_once`)
 
 If a survey is configured to show only once per user, subsequent calls return `displayOnce` / `DISPLAY_ONCE` and the widget will not open.
@@ -103,7 +115,7 @@ If a survey is configured to show only once per user, subsequent calls return `d
 
 ## iOS (Native — Swift / Objective-C)
 
-**SDK repository:** [github.com/Pisano/pisano-ios](https://github.com/Pisano/pisano-ios) — recommended **`PisanoFeedback` 2.0.1**
+**SDK repository:** [github.com/Pisano/pisano-ios](https://github.com/Pisano/pisano-ios) — recommended **`PisanoFeedback` 2.0.2**
 **Sample app:** [github.com/Pisano/feedback-sample-ios-app](https://github.com/Pisano/feedback-sample-ios-app) — open **`pisano-ios-sdk-sample-app-uikit`** for the **recommended UIKit** reference; a SwiftUI sample is included too.
 
 ### Requirements
@@ -123,19 +135,19 @@ If a survey is configured to show only once per user, subsequent calls return `d
 https://github.com/Pisano/pisano-ios.git
 ```
 
-3. Set version rule: **Up to Next Major** → **2.0.1**
+3. Set version rule: **Up to Next Major** → **2.0.2**
 4. Select the **`PisanoFeedback`** product and add it to your app target.
 
 #### CocoaPods
 
-The CocoaPods Trunk became read-only on December 2, 2026: `pod 'Pisano', '~> 2.0'` resolves to 2.0.0, the last version there. To get 2.0.1 or later, point the pod at a tag of the SDK repository:
+The CocoaPods Trunk became read-only on December 2, 2026: `pod 'Pisano', '~> 2.0'` resolves to 2.0.0, the last version there. To get a later version, point the pod at a tag of the SDK repository:
 
 ```ruby
 platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+  pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.2'
 end
 ```
 
@@ -210,14 +222,14 @@ Pisano.automaticStoreReview = false
 
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. HEALTH CHECK — verify reachability before show
+// 3. HEALTH CHECK — would a survey open right now? (nothing is shown)
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Pisano.healthCheck(language: "en", pisanoCustomer: nil, payload: nil, code: nil) { ok in
     if ok {
         Pisano.show { status in print(status.description) }
     } else {
-        print("Health check failed")
+        print("No survey to show, or the check failed")
     }
 }
 
@@ -315,11 +327,13 @@ In your **app-level** `build.gradle`:
 
 ```gradle
 dependencies {
-    implementation 'co.pisano:feedback:2.0.2'
+    implementation 'co.pisano:feedback:2.0.4'
 }
 ```
 
 > The coordinate is `co.pisano:feedback`. The old `co.pisano.feedback:feedback` coordinate is no longer updated.
+
+From 2.0.3, the SDK brings Material Components 1.12.0, `appcompat` 1.6.1, `core` 1.13.0 and `activity` 1.8.0. Gradle upgrades an app that declares older versions to these. This is why `compileSdk` must be 34 or higher.
 
 The SDK's manifest adds `INTERNET` and `ACCESS_NETWORK_STATE`; it does not set `android:allowBackup`.
 
@@ -433,7 +447,7 @@ PisanoSDK.clear()   // closes an open survey; call init again for the next user
 ## React Native
 
 **SDK repository:** [github.com/Pisano/feedback-react-native-sdk](https://github.com/Pisano/feedback-react-native-sdk)
-**npm:** [`feedback-react-native-sdk`](https://www.npmjs.com/package/feedback-react-native-sdk) — **1.0.0** (native Pisano 2.0)
+**npm:** [`feedback-react-native-sdk`](https://www.npmjs.com/package/feedback-react-native-sdk) — **1.0.1** (native Pisano 2.0)
 **Sample app:** [github.com/Pisano/feedback-sample-react-native-app](https://github.com/Pisano/feedback-sample-react-native-app)
 
 ### Requirements
@@ -442,8 +456,8 @@ PisanoSDK.clear()   // closes an open survey; call init again for the next user
 |------------|-----------------|
 | React Native | 0.82+ (New Architecture only) |
 | React | 19.1+ |
-| iOS | 15.1+, Xcode 16+, CocoaPods |
-| Android | minSdk 21, compileSdk 34+, JDK 17 |
+| iOS | 15.1+, Xcode 16+, CocoaPods. React Native 0.82 needs Xcode 26.3 or older; with a newer Xcode use 0.84 or later |
+| Android | minSdk 24 (React Native's own minimum), compileSdk 34+, JDK 17 |
 
 ### Installation
 
@@ -455,10 +469,10 @@ yarn add feedback-react-native-sdk
 
 iOS: run `pod install` in your `ios/` directory. Android: no extra step.
 
-The package depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 (links that leave the survey open in an in-app browser) add this line to your app's target in `ios/Podfile` before `pod install`:
+The package depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.2 add this line to your app's target in `ios/Podfile` before `pod install`:
 
 ```ruby
-pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.2'
 ```
 
 ### Configuration
@@ -564,17 +578,17 @@ dependencies:
   feedback_flutter_sdk:
     git:
       url: https://github.com/Pisano/feedback-flutter-sdk.git
-      ref: 1.0.1
+      ref: 1.0.2
 ```
 
 Then `flutter pub get`. Credentials should be passed with `--dart-define-from-file=pisano_defines.json` (git-ignored); see the sample app.
 
 iOS with Swift Package Manager (the default since Flutter 3.44): the plugin resolves the latest Pisano 2.0.x by itself.
 
-iOS with CocoaPods (Swift Package Manager turned off): the plugin depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.1 add this line to the `Runner` target in `ios/Podfile`:
+iOS with CocoaPods (Swift Package Manager turned off): the plugin depends on the `Pisano` pod `~> 2.0.0`. The CocoaPods Trunk is read-only since December 2, 2026 and stops at 2.0.0, so to get native iOS 2.0.2 add this line to the `Runner` target in `ios/Podfile`:
 
 ```ruby
-pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.1'
+pod 'Pisano', :git => 'https://github.com/Pisano/pisano-ios.git', :tag => '2.0.2'
 ```
 
 Do not add it while Swift Package Manager is on: the framework would be embedded twice and the build fails.
@@ -677,10 +691,10 @@ await feedbackSdk.clear();
 
 | Platform | SDK | Version | Package manager |
 |----------|-----|---------|-----------------|
-| iOS | `PisanoFeedback` | 2.0.1 | SPM / CocoaPods (git tag) |
-| Android | `co.pisano:feedback` | 2.0.2 | Gradle (Maven Central) |
-| React Native | `feedback-react-native-sdk` | 1.0.0 | npm / yarn |
-| Flutter | `feedback_flutter_sdk` | 1.0.1 | Git dependency (pubspec) |
+| iOS | `PisanoFeedback` | 2.0.2 | SPM / CocoaPods (git tag) |
+| Android | `co.pisano:feedback` | 2.0.4 | Gradle (Maven Central) |
+| React Native | `feedback-react-native-sdk` | 1.0.1 | npm / yarn |
+| Flutter | `feedback_flutter_sdk` | 1.0.2 | Git dependency (pubspec) |
 
 ### Security reminders
 
